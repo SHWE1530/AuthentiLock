@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set show_sidebar = false %}
+{% block title %}About AuthentiLock{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="card-al p-4 p-md-5">
+        <h1 class="fw-bold mb-3">About AuthentiLock</h1>
+        <p class="lead text-muted">
+            AuthentiLock is a third-year engineering full-stack prototype demonstrating multi-layer product authentication,
+            digital ownership lifecycle tracking, and explainable counterfeit intelligence.
+        </p>
+        <hr class="my-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h5 class="fw-bold text-primary">Prototype Scope</h5>
+                <p class="text-muted small">
+                    All manufacturers, sellers, serial numbers, invoices, and geolocation hints in this application are
+                    fictional demo records. The platform does not claim live integration with real-world OEM databases.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="fw-bold text-primary">Trust &amp; Verification Language</h5>
+                <p class="text-muted small">
+                    Verification results report <em>&ldquo;Verified against registered records&rdquo;</em> or
+                    <em>&ldquo;Suspicious &mdash; additional review recommended&rdquo;</em> rather than guaranteeing physical authenticity.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

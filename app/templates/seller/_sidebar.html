@@ -1,0 +1,5 @@
+<a class="nav-link {{ 'active' if request.endpoint == 'seller.dashboard' }}" href="{{ url_for('seller.dashboard') }}"><i class="bi bi-speedometer2"></i>Overview</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'seller.inventory' }}" href="{{ url_for('seller.inventory') }}"><i class="bi bi-box2"></i>Assigned Inventory</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'seller.record_sale' }}" href="{{ url_for('seller.record_sale') }}"><i class="bi bi-receipt"></i>Record Sale</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'seller.sales_history' }}" href="{{ url_for('seller.sales_history') }}"><i class="bi bi-clock-history"></i>Sales History</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'seller.complaints' }}" href="{{ url_for('seller.complaints') }}"><i class="bi bi-chat-square-text"></i>Complaints</a>

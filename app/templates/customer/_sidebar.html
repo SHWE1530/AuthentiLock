@@ -1,0 +1,12 @@
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.dashboard' }}" href="{{ url_for('customer.dashboard') }}"><i class="bi bi-speedometer2"></i>Overview</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.verify_product' }}" href="{{ url_for('customer.verify_product') }}"><i class="bi bi-shield-check"></i>Verify Product</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.my_products' }}" href="{{ url_for('customer.my_products') }}"><i class="bi bi-bag-check"></i>My Products</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.invoice_upload' }}" href="{{ url_for('customer.invoice_upload') }}"><i class="bi bi-file-earmark-text"></i>Invoice OCR</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.certificates' }}" href="{{ url_for('customer.certificates') }}"><i class="bi bi-award"></i>Certificates</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.warranty' }}" href="{{ url_for('customer.warranty') }}"><i class="bi bi-calendar-check"></i>Warranty</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.transfers' }}" href="{{ url_for('customer.transfers') }}"><i class="bi bi-arrow-left-right"></i>Ownership Transfer</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.counterfeit_reports' }}" href="{{ url_for('customer.counterfeit_reports') }}"><i class="bi bi-flag"></i>Counterfeit Reports</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.disputes' }}" href="{{ url_for('customer.disputes') }}"><i class="bi bi-hammer"></i>Disputes</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.recovery' }}" href="{{ url_for('customer.recovery') }}"><i class="bi bi-key"></i>Recovery Requests</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.notifications' }}" href="{{ url_for('customer.notifications') }}"><i class="bi bi-bell"></i>Notifications</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'customer.profile' }}" href="{{ url_for('customer.profile') }}"><i class="bi bi-person"></i>Profile</a>

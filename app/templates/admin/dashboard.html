@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard &amp; Analytics{% endblock %}
+{% block sidebar_links %}{% include "admin/_sidebar.html" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h2 class="fw-bold mb-1">Super Admin Dashboard</h2>
+        <p class="text-muted small mb-0">Live database analytics, fraud intelligence &amp; CSV exports</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('admin.export_csv', report_type='products') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i>Products CSV</a>
+        <a href="{{ url_for('admin.export_csv', report_type='fraud') }}" class="btn btn-outline-danger btn-sm"><i class="bi bi-download me-1"></i>Fraud CSV</a>
+        <a href="{{ url_for('admin.export_csv', report_type='audit') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Audit CSV</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card-al stat-card p-3"><div class="small text-muted">Total Products</div><div class="fs-3 fw-bold">{{ stats.total_products }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card success p-3"><div class="small text-muted">Activated Products</div><div class="fs-3 fw-bold">{{ stats.activated_products }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card teal p-3"><div class="small text-muted">Users / Sellers</div><div class="fs-3 fw-bold">{{ stats.total_users }} / {{ stats.total_sellers }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card danger p-3"><div class="small text-muted">High-Risk Alerts</div><div class="fs-3 fw-bold">{{ stats.suspicious_attempts }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card p-3"><div class="small text-muted">Verifications (Valid)</div><div class="fs-3 fw-bold">{{ stats.verification_attempts }} ({{ stats.successful_verifications }})</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card warning p-3"><div class="small text-muted">Open Disputes</div><div class="fs-3 fw-bold">{{ stats.open_disputes }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card warning p-3"><div class="small text-muted">Open Reports</div><div class="fs-3 fw-bold">{{ stats.open_reports }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card teal p-3"><div class="small text-muted">Pending Recoveries</div><div class="fs-3 fw-bold">{{ stats.pending_recovery }}</div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card-al p-4">
+            <h6 class="fw-bold mb-3">Product Status Distribution</h6>
+            <canvas id="productStatusChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-al p-4">
+            <h6 class="fw-bold mb-3">Fraud Risk Distribution</h6>
+            <canvas id="riskChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-al p-4">
+            <h6 class="fw-bold mb-3">Verification Outcomes</h6>
+            <canvas id="outcomeChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-al p-4">
+            <h6 class="fw-bold mb-3">Counterfeit Reports by Category</h6>
+            <canvas id="reportChart" height="180"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const chartData = {{ charts|tojson }};
+function makeChart(id, type, dataObj, colors) {
+    const ctx = document.getElementById(id);
+    if (!ctx) return;
+    const labels = Object.keys(dataObj);
+    const values = Object.values(dataObj);
+    new Chart(ctx, {
+        type: type,
+        data: {
+            labels: labels.length ? labels : ["No Data"],
+            datasets: [{
+                label: "Count",
+                data: values.length ? values : [0],
+                backgroundColor: colors,
+                borderWidth: 1
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: type === 'doughnut' } } }
+    });
+}
+makeChart("productStatusChart", "bar", chartData.product_status, ["#1D4ED8", "#0D9488", "#16A34A", "#D97706", "#DC2626", "#64748B"]);
+makeChart("riskChart", "doughnut", chartData.risk_distribution, ["#16A34A", "#D97706", "#EA580C", "#DC2626"]);
+makeChart("outcomeChart", "bar", chartData.verification_outcomes, ["#16A34A", "#DC2626", "#D97706", "#1D4ED8"]);
+makeChart("reportChart", "bar", chartData.reports_by_category, ["#0D9488", "#1D4ED8", "#D97706"]);
+</script>
+{% endblock %}

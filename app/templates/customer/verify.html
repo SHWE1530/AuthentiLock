@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Verify &amp; Activate Product{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Product Verification &amp; Ownership Activation</h2>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Enter Packaging Credentials</h5>
+            <form method="POST" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Serial Number</label>
+                    <input type="text" name="serial_number" class="form-control" value="{{ serial_prefill }}" placeholder="e.g., ATL-DEMO-1001" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Hidden One-Time Activation Secret</label>
+                    <input type="text" name="activation_secret" class="form-control" placeholder="XXXX-XXXX-XXXX" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">City / Region (Optional Demo Hint)</label>
+                    <input type="text" name="location_hint" class="form-control" placeholder="Bengaluru">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Verify &amp; Activate Ownership</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        {% if result %}
+            <div class="card-al p-4 mb-4 border-{{ 'success' if result.success else 'danger' }}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="fw-bold mb-0">{{ 'Verified Against Registered Records' if result.success else 'Suspicious — Additional Review Recommended' }}</h5>
+                    <span class="badge bg-{{ 'success' if result.success else 'danger' }}">{{ result.outcome }}</span>
+                </div>
+                <p class="mb-3">{{ result.message }}</p>
+                {% if result.fraud %}
+                    <div class="p-3 bg-light rounded border">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong>AI Fraud Risk Assessment (Prototype Indicator)</strong>
+                            <span class="badge bg-{{ 'danger' if result.fraud.risk_level in ['HIGH', 'CRITICAL'] else ('warning text-dark' if result.fraud.risk_level == 'MEDIUM' else 'success') }}">
+                                {{ result.fraud.risk_score }}/100 &middot; {{ result.fraud.risk_level }}
+                            </span>
+                        </div>
+                        <p class="small text-muted mb-0">{{ result.fraud.explanation }}</p>
+                    </div>
+                {% endif %}
+                {% if result.success and result.product %}
+                    <div class="mt-3 d-flex gap-2">
+                        <a href="{{ url_for('customer.passport', serial_number=result.product.serial_number) }}" class="btn btn-teal btn-sm">View Digital Passport</a>
+                        <a href="{{ url_for('customer.download_certificate', cert_id=result.certificate.id) }}" class="btn btn-outline-primary btn-sm">Download Certificate PDF</a>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Your Verification History</h5>
+            {% if history %}
+                <div class="table-responsive">
+                    <table class="table table-al table-sm align-middle mb-0">
+                        <thead><tr><th>Serial</th><th>Outcome</th><th>Risk</th><th>Date</th></tr></thead>
+                        <tbody>
+                            {% for h in history %}
+                            <tr>
+                                <td><code>{{ h.serial_submitted }}</code></td>
+                                <td><span class="badge bg-{{ 'success' if h.outcome == 'VERIFIED' else 'danger' }}">{{ h.outcome }}</span></td>
+                                <td>{{ h.fraud_analysis.risk_score if h.fraud_analysis else 0 }}/100</td>
+                                <td class="small text-muted">{{ h.attempted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted small mb-0">No verification attempts yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

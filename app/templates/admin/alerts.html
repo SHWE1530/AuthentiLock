@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Fraud Alerts &amp; Attempts{% endblock %}
+{% block sidebar_links %}{% include "admin/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Fraud Analyses &amp; Verification Attempts</h2>
+<div class="card-al p-4 mb-4">
+    <h5 class="fw-bold mb-3">Fraud Risk Analyses</h5>
+    <div class="table-responsive">
+        <table class="table table-al table-sm align-middle">
+            <thead><tr><th>Serial</th><th>Score</th><th>Level</th><th>Model</th><th>Explanation</th><th>Time</th></tr></thead>
+            <tbody>
+                {% for a in analyses %}
+                <tr>
+                    <td><code>{{ a.product.serial_number if a.product else 'N/A' }}</code></td>
+                    <td class="fw-bold">{{ a.risk_score }}/100</td>
+                    <td><span class="badge bg-{{ 'danger' if a.risk_level in ['HIGH', 'CRITICAL'] else ('warning text-dark' if a.risk_level == 'MEDIUM' else 'success') }}">{{ a.risk_level }}</span></td>
+                    <td><code>{{ a.model_version }}</code></td>
+                    <td class="small">{{ a.explanation }}</td>
+                    <td class="small text-muted">{{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card-al p-4">
+    <h5 class="fw-bold mb-3">Recent Verification Attempts</h5>
+    <div class="table-responsive">
+        <table class="table table-al table-sm align-middle">
+            <thead><tr><th>Serial</th><th>Outcome</th><th>Channel</th><th>IP</th><th>Time</th></tr></thead>
+            <tbody>
+                {% for v in attempts %}
+                <tr>
+                    <td><code>{{ v.serial_submitted }}</code></td>
+                    <td><span class="badge bg-{{ 'success' if v.outcome == 'VERIFIED' else 'danger' }}">{{ v.outcome }}</span></td>
+                    <td>{{ v.channel }}</td>
+                    <td><code>{{ v.ip_address or '-' }}</code></td>
+                    <td class="small text-muted">{{ v.attempted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

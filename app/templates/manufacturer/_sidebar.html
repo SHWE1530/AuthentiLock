@@ -1,0 +1,6 @@
+<a class="nav-link {{ 'active' if request.endpoint == 'manufacturer.dashboard' }}" href="{{ url_for('manufacturer.dashboard') }}"><i class="bi bi-speedometer2"></i>Overview</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'manufacturer.models' }}" href="{{ url_for('manufacturer.models') }}"><i class="bi bi-box-seam"></i>Categories &amp; Models</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'manufacturer.batches' }}" href="{{ url_for('manufacturer.batches') }}"><i class="bi bi-layers"></i>Batches</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'manufacturer.products' }}" href="{{ url_for('manufacturer.products') }}"><i class="bi bi-upc-scan"></i>Products &amp; Secrets</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'manufacturer.assign' }}" href="{{ url_for('manufacturer.assign') }}"><i class="bi bi-truck"></i>Assign Inventory</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'manufacturer.alerts' }}" href="{{ url_for('manufacturer.alerts') }}"><i class="bi bi-exclamation-triangle"></i>Fraud Alerts</a>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Counterfeit Reports{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Report Suspected Counterfeit or Tampered Packaging</h2>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Submit Report</h5>
+            <form method="POST" enctype="multipart/form-data" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Serial Number</label>
+                    <input type="text" name="serial_number" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Category</label>
+                    <select name="category" class="form-select">
+                        <option value="Suspected Counterfeit">Suspected Counterfeit</option>
+                        <option value="Damaged / Tampered Packaging">Damaged / Tampered Packaging</option>
+                        <option value="Duplicate QR / Serial">Duplicate QR / Serial</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Seller Details</label>
+                    <input type="text" name="seller_details" class="form-control" placeholder="Store name / platform">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Purchase Date</label>
+                    <input type="date" name="purchase_date" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Tamper Details</label>
+                    <input type="text" name="tamper_details" class="form-control" placeholder="Broken seal, scratched secret">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Description</label>
+                    <textarea name="description" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Supporting Photo / Invoice (PDF, PNG, JPG)</label>
+                    <input type="file" name="evidence_file" class="form-control" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+                <button type="submit" class="btn btn-danger w-100">Submit Report</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">My Submitted Reports</h5>
+            {% if reports %}
+                {% for r in reports %}
+                <div class="border rounded p-3 mb-2">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ r.report_code }} &middot; <code>{{ r.serial_number }}</code></strong>
+                        <span class="badge bg-warning text-dark">{{ r.status }}</span>
+                    </div>
+                    <div class="small text-muted">{{ r.category }} &mdash; {{ r.description }}</div>
+                    {% if r.seller_response %}
+                        <div class="small mt-1 text-primary"><strong>Seller Response:</strong> {{ r.seller_response }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted small mb-0">No reports submitted yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

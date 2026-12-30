@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dispute Cases{% endblock %}
+{% block sidebar_links %}{% include "admin/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Dispute Case Assignment</h2>
+<div class="card-al p-4">
+    <div class="table-responsive">
+        <table class="table table-al table-sm align-middle">
+            <thead><tr><th>Case #</th><th>Serial</th><th>Claimant</th><th>Status</th><th>Investigator</th><th>Assign</th></tr></thead>
+            <tbody>
+                {% for d in disputes %}
+                <tr>
+                    <td><a href="{{ url_for('investigator.case_detail', dispute_id=d.id) }}"><code>{{ d.case_number }}</code></a></td>
+                    <td><code>{{ d.product.serial_number }}</code></td>
+                    <td>{{ d.claimant.email }}</td>
+                    <td><span class="badge bg-primary">{{ d.status }}</span></td>
+                    <td>{{ d.assigned_investigator.full_name if d.assigned_investigator else 'Unassigned' }}</td>
+                    <td>
+                        <form method="POST" class="d-flex gap-1">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="dispute_id" value="{{ d.id }}">
+                            <select name="investigator_id" class="form-select form-select-sm" style="max-width: 170px;">
+                                {% for inv in investigators %}<option value="{{ inv.id }}">{{ inv.full_name }}</option>{% endfor %}
+                            </select>
+                            <button class="btn btn-outline-primary btn-sm">Assign</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

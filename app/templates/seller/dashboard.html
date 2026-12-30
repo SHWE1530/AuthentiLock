@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Seller Dashboard{% endblock %}
+{% block sidebar_links %}{% include "seller/_sidebar.html" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Seller Dashboard</h2>
+        <p class="text-muted small mb-0">{{ seller.business_name if seller else 'Seller Workspace' }} &middot; Reputation Score: <strong>{{ '%.1f'|format(seller.reputation_score) if seller else 'N/A' }}</strong></p>
+    </div>
+    <a href="{{ url_for('seller.record_sale') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Record New Sale</a>
+</div>
+<div class="row g-3">
+    <div class="col-md-3"><div class="card-al stat-card p-3"><div class="small text-muted">Total Inventory</div><div class="fs-3 fw-bold">{{ stats.total_inventory }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card teal p-3"><div class="small text-muted">Available Unsold</div><div class="fs-3 fw-bold">{{ stats.available_products }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card success p-3"><div class="small text-muted">Sold Products</div><div class="fs-3 fw-bold">{{ stats.sold_products }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card warning p-3"><div class="small text-muted">Pending Complaints</div><div class="fs-3 fw-bold">{{ stats.pending_complaints }}</div></div></div>
+</div>
+{% endblock %}

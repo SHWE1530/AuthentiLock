@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set show_sidebar = false %}
+{% block title %}Certificate Verification{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="card-al p-4 mx-auto" style="max-width: 640px;">
+        <h2 class="fw-bold mb-3">Certificate Verification</h2>
+        {% if cert %}
+            <div class="alert alert-{{ 'success' if cert.status == 'ACTIVE' else 'warning' }}">
+                <strong>Certificate {{ cert.certificate_number }}</strong> &mdash; Status: <strong>{{ cert.status }}</strong>
+            </div>
+            <table class="table table-sm">
+                <tr><th>Product</th><td>{{ cert.product.product_model.model_name }}</td></tr>
+                <tr><th>Serial</th><td><code>{{ cert.product.serial_number }}</code></td></tr>
+                <tr><th>Manufacturer</th><td>{{ cert.product.manufacturer.company_name }}</td></tr>
+                <tr><th>Registered Owner (Masked)</th><td>{{ masked_owner }}</td></tr>
+                <tr><th>Issued At</th><td>{{ cert.issued_at.strftime('%Y-%m-%d %H:%M UTC') }}</td></tr>
+            </table>
+        {% else %}
+            <div class="alert alert-danger mb-0">Certificate <code>{{ certificate_number }}</code> was not found in registered records.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

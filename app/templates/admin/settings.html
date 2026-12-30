@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}System Settings{% endblock %}
+{% block sidebar_links %}{% include "admin/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Platform Configuration Settings</h2>
+<div class="card-al p-4" style="max-width: 640px;">
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for s in settings %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold small">{{ s.key }}</label>
+            <input type="text" name="{{ s.key }}" class="form-control" value="{{ s.value }}">
+            <div class="form-text">{{ s.description }}</div>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Case {{ dispute.case_number }}{% endblock %}
+{% block sidebar_links %}{% include "investigator/_sidebar.html" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Case {{ dispute.case_number }}</h2>
+        <p class="text-muted small mb-0">Product Serial: <code>{{ dispute.product.serial_number }}</code> &middot; Status: <span class="badge bg-primary">{{ dispute.status }}</span></p>
+    </div>
+    <a href="{{ url_for('customer.passport', serial_number=dispute.product.serial_number) }}" class="btn btn-outline-primary btn-sm">View Product Passport</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card-al p-4 mb-4">
+            <h5 class="fw-bold mb-2">Claim Details &amp; AI Risk Summary</h5>
+            <p class="small mb-3">{{ dispute.description }}</p>
+            <div class="alert alert-info small mb-0">
+                <i class="bi bi-robot me-1"></i> {{ dispute.ai_risk_summary }}
+            </div>
+        </div>
+
+        <div class="card-al p-4 mb-4">
+            <h5 class="fw-bold mb-3">Evidence Checklist</h5>
+            <ul class="list-group list-group-flush small">
+                {% for k, v in checklist.items() %}
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <span>{{ k.replace('_', ' ')|title }}</span>
+                    <span class="badge bg-{{ 'success' if v else 'secondary' }}">{{ v }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Attached Evidence &amp; Timeline</h5>
+            {% for ev in dispute.evidence_items %}
+                <div class="border rounded p-2 mb-2 d-flex justify-content-between align-items-center small">
+                    <div><strong>{{ ev.evidence_type }}</strong> &mdash; {{ ev.description or 'Uploaded document' }}</div>
+                    {% if ev.file_path %}<a href="{{ url_for('investigator.download_evidence', evidence_id=ev.id) }}" class="btn btn-outline-secondary btn-sm">Download</a>{% endif %}
+                </div>
+            {% endfor %}
+            <hr>
+            {% for inv in dispute.investigations %}
+                <div class="timeline-item">
+                    <div class="fw-semibold small">{{ inv.action_taken }} &middot; <span class="text-muted">{{ inv.created_at.strftime('%Y-%m-%d %H:%M') }}</span></div>
+                    <div class="small text-muted">{{ inv.notes }}</div>
+                </div>
+            {% else %}
+                <p class="text-muted small mb-0">No investigation notes recorded yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Record Investigation Decision</h5>
+            <form method="POST" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Action Taken</label>
+                    <select name="action_taken" class="form-select">
+                        <option value="INVESTIGATION_NOTE">Add Investigation Note</option>
+                        <option value="REQUEST_EVIDENCE">Request Additional Evidence</option>
+                        <option value="APPROVE_CLAIM">Approve Claimant Resolution</option>
+                        <option value="REJECT_CLAIM">Reject Claim</option>
+                        <option value="ESCALATE_ADMIN">Escalate to Super Admin</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">New Case Status</label>
+                    <select name="new_status" class="form-select">
+                        {% for s in statuses %}
+                        <option value="{{ s }}" {{ 'selected' if dispute.status == s }}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Investigation Notes</label>
+                    <textarea name="notes" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Investigation Decision</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

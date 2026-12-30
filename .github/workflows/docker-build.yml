@@ -1,0 +1,47 @@
+name: AuthentiLock CI - Test & Docker Build
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test-and-docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system dependencies (Tesseract OCR)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pytest suite
+        run: |
+          python -m pytest -v
+
+      - name: Build Docker image
+        run: |
+          docker build -t authentilock-image:ci .
+
+      - name: Run container and verify health endpoint
+        run: |
+          docker run -d -p 5000:5000 --name authentilock-ci -e SECRET_KEY=ci-test-secret authentilock-image:ci
+          sleep 6
+          curl -fsS http://localhost:5000/health
+          docker stop authentilock-ci
+          docker rm authentilock-ci

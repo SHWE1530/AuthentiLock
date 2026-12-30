@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Lost Secret Recovery{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Lost or Damaged Secret Recovery</h2>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Submit Recovery Request</h5>
+            <form method="POST" enctype="multipart/form-data" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Serial Number</label>
+                    <input type="text" name="serial_number" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Reason</label>
+                    <select name="reason" class="form-select">
+                        <option value="Damaged Packaging Secret">Damaged Packaging Secret</option>
+                        <option value="Missing Secret Card">Missing Secret Card</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Invoice Reference</label>
+                    <input type="text" name="invoice_reference" class="form-control" placeholder="INV-2026-1001">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Details</label>
+                    <textarea name="details" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Proof of Purchase</label>
+                    <input type="file" name="evidence_file" class="form-control" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit Recovery Request</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">My Recovery Requests</h5>
+            {% if requests_list %}
+                {% for r in requests_list %}
+                <div class="border rounded p-3 mb-2">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ r.request_code }} &middot; <code>{{ r.product.serial_number }}</code></strong>
+                        <span class="badge bg-primary">{{ r.status }}</span>
+                    </div>
+                    <div class="small text-muted">{{ r.reason }} &mdash; {{ r.details }}</div>
+                    {% if r.recovery_action_taken %}
+                        <div class="small text-success mt-1"><strong>Action:</strong> {{ r.recovery_action_taken }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted small mb-0">No recovery requests submitted.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Investigation Cases{% endblock %}
+{% block sidebar_links %}{% include "investigator/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Ownership Dispute Cases</h2>
+<div class="card-al p-4 mb-4">
+    <h5 class="fw-bold mb-3">Assigned to You</h5>
+    {% if my_cases %}
+        <div class="table-responsive">
+            <table class="table table-al table-sm align-middle">
+                <thead><tr><th>Case #</th><th>Serial</th><th>Claimant</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for c in my_cases %}
+                    <tr>
+                        <td><code>{{ c.case_number }}</code></td>
+                        <td><code>{{ c.product.serial_number }}</code></td>
+                        <td>{{ c.claimant.full_name }}</td>
+                        <td><span class="badge bg-primary">{{ c.status }}</span></td>
+                        <td class="small text-muted">{{ c.updated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><a href="{{ url_for('investigator.case_detail', dispute_id=c.id) }}" class="btn btn-outline-primary btn-sm">Review Case</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted small mb-0">No cases assigned to you.</p>
+    {% endif %}
+</div>
+{% endblock %}

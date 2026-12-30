@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Recovery Requests{% endblock %}
+{% block sidebar_links %}{% include "investigator/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Lost Secret Recovery Queue</h2>
+{% if replacement_info and replacement_info.replacement_secret %}
+<div class="alert alert-success">
+    <strong>Controlled Replacement Secret Issued for {{ replacement_info.request.product.serial_number }}:</strong>
+    <code>{{ replacement_info.replacement_secret }}</code> (Deliver securely to verified requester; original secret is never revealed).
+</div>
+{% endif %}
+<div class="card-al p-4">
+    {% if requests_list %}
+        {% for r in requests_list %}
+        <div class="border rounded p-3 mb-3">
+            <div class="d-flex justify-content-between">
+                <strong>{{ r.request_code }} &middot; <code>{{ r.product.serial_number }}</code></strong>
+                <span class="badge bg-primary">{{ r.status }}</span>
+            </div>
+            <p class="small text-muted mb-2">{{ r.reason }} &mdash; {{ r.details }} (Invoice Ref: {{ r.invoice_reference or 'N/A' }})</p>
+            {% if r.status in ['SUBMITTED', 'UNDER_REVIEW'] %}
+            <form method="POST" class="row g-2 align-items-center">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="request_id" value="{{ r.id }}">
+                <div class="col-md-6"><input type="text" name="reviewer_notes" class="form-control form-control-sm" placeholder="Reviewer notes..." required></div>
+                <div class="col-md-3 d-grid"><button type="submit" name="decision" value="approve" class="btn btn-success btn-sm">Approve &amp; Issue Replacement</button></div>
+                <div class="col-md-3 d-grid"><button type="submit" name="decision" value="reject" class="btn btn-outline-danger btn-sm">Reject</button></div>
+            </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted small mb-0">No recovery requests in queue.</p>
+    {% endif %}
+</div>
+{% endblock %}

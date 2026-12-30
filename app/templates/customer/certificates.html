@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Certificates{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Digital Authenticity Certificates</h2>
+<div class="card-al p-4">
+    {% if certs %}
+        <div class="table-responsive">
+            <table class="table table-al table-sm align-middle">
+                <thead><tr><th>Certificate ID</th><th>Product Serial</th><th>Status</th><th>Issued</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for c in certs %}
+                    <tr>
+                        <td><code>{{ c.certificate_number }}</code></td>
+                        <td><code>{{ c.product.serial_number }}</code></td>
+                        <td><span class="badge bg-{{ 'success' if c.status == 'ACTIVE' else 'secondary' }}">{{ c.status }}</span></td>
+                        <td>{{ c.issued_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('customer.download_certificate', cert_id=c.id) }}" class="btn btn-outline-primary btn-sm">Download PDF</a>
+                            <a href="{{ url_for('public.verify_certificate', certificate_number=c.certificate_number) }}" target="_blank" class="btn btn-outline-secondary btn-sm">Verify Link</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted small mb-0">No certificates issued yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

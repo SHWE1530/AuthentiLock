@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Manufacturers &amp; Sellers{% endblock %}
+{% block sidebar_links %}{% include "admin/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Manufacturers &amp; Sellers</h2>
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Manufacturers</h5>
+            <table class="table table-al table-sm align-middle">
+                <thead><tr><th>Company</th><th>Code</th><th>Approved</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for m in manufacturers %}
+                    <tr>
+                        <td>{{ m.company_name }}</td>
+                        <td><code>{{ m.registration_code }}</code></td>
+                        <td><span class="badge bg-{{ 'success' if m.is_approved else 'danger' }}">{{ 'Yes' if m.is_approved else 'No' }}</span></td>
+                        <td>
+                            <form method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="kind" value="manufacturer">
+                                <input type="hidden" name="id" value="{{ m.id }}">
+                                <input type="hidden" name="approved" value="{{ '0' if m.is_approved else '1' }}">
+                                <button class="btn btn-outline-primary btn-sm">{{ 'Revoke' if m.is_approved else 'Approve' }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Authorized Sellers</h5>
+            <table class="table table-al table-sm align-middle">
+                <thead><tr><th>Business</th><th>License</th><th>Approved</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for s in sellers %}
+                    <tr>
+                        <td>{{ s.business_name }}</td>
+                        <td><code>{{ s.license_number }}</code></td>
+                        <td><span class="badge bg-{{ 'success' if s.is_approved else 'danger' }}">{{ 'Yes' if s.is_approved else 'No' }}</span></td>
+                        <td>
+                            <form method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="kind" value="seller">
+                                <input type="hidden" name="id" value="{{ s.id }}">
+                                <input type="hidden" name="approved" value="{{ '0' if s.is_approved else '1' }}">
+                                <button class="btn btn-outline-primary btn-sm">{{ 'Revoke' if s.is_approved else 'Approve' }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Ownership Disputes{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Ownership Disputes</h2>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Raise Ownership Dispute</h5>
+            <form method="POST" enctype="multipart/form-data" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="create">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Product Serial Number</label>
+                    <input type="text" name="serial_number" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Seller Details</label>
+                    <input type="text" name="seller_details" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Purchase Date</label>
+                    <input type="date" name="purchase_date" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Claim Description</label>
+                    <textarea name="description" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Invoice / Proof (PDF, PNG, JPG)</label>
+                    <input type="file" name="evidence_file" class="form-control" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Create Dispute Case</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">My Dispute Cases</h5>
+            {% if disputes %}
+                {% for d in disputes %}
+                <div class="border rounded p-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ d.case_number }} &middot; <code>{{ d.product.serial_number }}</code></strong>
+                        <span class="badge bg-primary">{{ d.status }}</span>
+                    </div>
+                    <p class="small text-muted mt-1 mb-2">{{ d.description }}</p>
+                    {% if d.resolution_summary %}
+                        <div class="alert alert-light border small mb-2"><strong>Resolution:</strong> {{ d.resolution_summary }}</div>
+                    {% endif %}
+                    <form method="POST" enctype="multipart/form-data" class="d-flex gap-2">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="add_evidence">
+                        <input type="hidden" name="dispute_id" value="{{ d.id }}">
+                        <input type="text" name="evidence_type" class="form-control form-control-sm" value="INVOICE" style="max-width: 110px;">
+                        <input type="file" name="evidence_file" class="form-control form-control-sm" accept=".pdf,.png,.jpg,.jpeg" required>
+                        <button class="btn btn-outline-primary btn-sm">Upload</button>
+                    </form>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted small mb-0">No ownership disputes found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

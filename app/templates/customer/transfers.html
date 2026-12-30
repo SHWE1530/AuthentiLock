@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Ownership Transfer{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Second-Hand Ownership Transfer</h2>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Initiate Transfer</h5>
+            {% if owned %}
+                <form method="POST" data-loading="true">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="initiate">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Select Product</label>
+                        <select name="product_id" class="form-select" required>
+                            {% for o in owned %}
+                                <option value="{{ o.product.id }}">{{ o.product.serial_number }} &mdash; {{ o.product.product_model.model_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Recipient Customer Email</label>
+                        <input type="email" name="recipient_email" class="form-control" placeholder="customer2@authentilock.demo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Transfer Notes</label>
+                        <input type="text" name="notes" class="form-control" placeholder="Second-hand sale">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Send Transfer Request</button>
+                </form>
+            {% else %}
+                <p class="text-muted small mb-0">You do not own any transferable products.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card-al p-4 mb-4">
+            <h5 class="fw-bold mb-3">Incoming Transfer Requests</h5>
+            {% if incoming %}
+                {% for t in incoming %}
+                <div class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ t.product.serial_number }}</strong> from {{ t.from_user.full_name }}
+                        <div class="small text-muted">Status: <span class="badge bg-primary">{{ t.status }}</span></div>
+                    </div>
+                    {% if t.status == 'PENDING_RECIPIENT' %}
+                    <div class="d-flex gap-2">
+                        <form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="recipient_accept"><input type="hidden" name="transfer_id" value="{{ t.id }}"><button class="btn btn-success btn-sm">Accept</button></form>
+                        <form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="recipient_reject"><input type="hidden" name="transfer_id" value="{{ t.id }}"><button class="btn btn-outline-danger btn-sm">Reject</button></form>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted small mb-0">No incoming transfer requests.</p>
+            {% endif %}
+        </div>
+
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Outgoing Transfer Requests</h5>
+            {% if outgoing %}
+                {% for t in outgoing %}
+                <div class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ t.product.serial_number }}</strong> to {{ t.to_user.full_name }} ({{ t.to_user.email }})
+                        <div class="small text-muted">Status: <span class="badge bg-primary">{{ t.status }}</span></div>
+                    </div>
+                    {% if t.status == 'PENDING_OWNER_CONFIRMATION' %}
+                    <div class="d-flex gap-2">
+                        <form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="owner_confirm"><input type="hidden" name="transfer_id" value="{{ t.id }}"><button class="btn btn-success btn-sm">Confirm Final Transfer</button></form>
+                        <form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="owner_cancel"><input type="hidden" name="transfer_id" value="{{ t.id }}"><button class="btn btn-outline-secondary btn-sm">Cancel</button></form>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted small mb-0">No outgoing transfer requests.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

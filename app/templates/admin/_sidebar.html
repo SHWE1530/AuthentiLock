@@ -1,0 +1,8 @@
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-speedometer2"></i>Overview &amp; Analytics</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.users' }}" href="{{ url_for('admin.users') }}"><i class="bi bi-people"></i>Users</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.partners' }}" href="{{ url_for('admin.partners') }}"><i class="bi bi-building"></i>Manufacturers &amp; Sellers</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.products' }}" href="{{ url_for('admin.products') }}"><i class="bi bi-box-seam"></i>Products &amp; Transfers</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.alerts' }}" href="{{ url_for('admin.alerts') }}"><i class="bi bi-shield-exclamation"></i>Fraud Alerts</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.cases' }}" href="{{ url_for('admin.cases') }}"><i class="bi bi-hammer"></i>Dispute Cases</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.audit_logs' }}" href="{{ url_for('admin.audit_logs') }}"><i class="bi bi-journal-text"></i>Audit Logs</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'admin.settings' }}" href="{{ url_for('admin.settings') }}"><i class="bi bi-gear"></i>Settings</a>

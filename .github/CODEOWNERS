@@ -1,0 +1,33 @@
+# AuthentiLock CODEOWNERS Template
+# Replace @memberX-github with actual team GitHub usernames
+
+# Member 1: Auth, Database, Models, Access Control
+/app/models/                @member1-github
+/app/services/auth_service.py @member1-github
+/app/utils/decorators.py    @member1-github
+
+# Member 2: Manufacturer, Seller, Product, Invoice, QR
+/app/routes/manufacturer.py @member2-github
+/app/routes/seller.py       @member2-github
+/app/services/manufacturer_service.py @member2-github
+/app/services/product_service.py      @member2-github
+/app/services/seller_service.py       @member2-github
+/app/utils/pdf_generator.py           @member2-github
+
+# Member 3: Customer, Verification, Ownership, Fraud AI, OCR
+/app/routes/customer.py     @member3-github
+/app/services/verification_service.py @member3-github
+/app/services/ownership_service.py    @member3-github
+/app/services/fraud_service.py        @member3-github
+/app/services/invoice_service.py      @member3-github
+/app/ai/                    @member3-github
+
+# Member 4: Admin, Investigator, Disputes, Docker, Testing, Docs
+/app/routes/admin.py        @member4-github
+/app/routes/investigator.py @member4-github
+/app/services/dispute_service.py @member4-github
+/Dockerfile                 @member4-github
+/docker-compose.yml         @member4-github
+/.github/                   @member4-github
+/tests/                     @member4-github
+/docs/                      @member4-github

@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    image: authentilock-image:latest
+    container_name: authentilock
+    ports:
+      - "${HOST_PORT:-5000}:5000"
+    volumes:
+      - authentilock-data:/app/instance
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-local-demo-secret-change-in-prod}
+      - DATABASE_URL=sqlite:////app/instance/authentilock.db
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - DEMO_PASSWORD=${DEMO_PASSWORD:-DemoPass@2026}
+      - APP_BASE_URL=${APP_BASE_URL:-http://localhost:5000}
+    restart: unless-stopped
+
+volumes:
+  authentilock-data:

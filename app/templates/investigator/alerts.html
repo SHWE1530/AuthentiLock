@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Fraud Alerts &amp; Reports{% endblock %}
+{% block sidebar_links %}{% include "investigator/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Fraud Analyses &amp; Counterfeit Reports</h2>
+<div class="card-al p-4 mb-4">
+    <h5 class="fw-bold mb-3">Recent Fraud Risk Analyses</h5>
+    <div class="table-responsive">
+        <table class="table table-al table-sm align-middle">
+            <thead><tr><th>Serial</th><th>Score</th><th>Level</th><th>Explanation</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for a in analyses %}
+                <tr>
+                    <td><code>{{ a.product.serial_number if a.product else 'N/A' }}</code></td>
+                    <td>{{ a.risk_score }}/100</td>
+                    <td><span class="badge bg-{{ 'danger' if a.risk_level in ['HIGH', 'CRITICAL'] else ('warning text-dark' if a.risk_level == 'MEDIUM' else 'success') }}">{{ a.risk_level }}</span></td>
+                    <td class="small">{{ a.explanation }}</td>
+                    <td class="small text-muted">{{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card-al p-4">
+    <h5 class="fw-bold mb-3">Counterfeit Reports</h5>
+    <div class="table-responsive">
+        <table class="table table-al table-sm align-middle">
+            <thead><tr><th>Code</th><th>Serial</th><th>Category</th><th>Status</th><th>Seller Response</th></tr></thead>
+            <tbody>
+                {% for r in reports %}
+                <tr>
+                    <td><code>{{ r.report_code }}</code></td>
+                    <td><code>{{ r.serial_number }}</code></td>
+                    <td>{{ r.category }}</td>
+                    <td><span class="badge bg-warning text-dark">{{ r.status }}</span></td>
+                    <td class="small">{{ r.seller_response or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

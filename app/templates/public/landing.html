@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% set show_sidebar = false %}
+{% block title %}Verify &amp; Protect High-Value Products{% endblock %}
+
+{% block content %}
+<section class="hero-section py-5">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
+                    <i class="bi bi-cpu me-1"></i> AI-Powered Product Authentication &amp; Digital Ownership
+                </span>
+                <h1 class="display-5 fw-bold mb-3">Verify Product Identity Beyond Simple Serial Numbers.</h1>
+                <p class="lead text-muted mb-4">
+                    AuthentiLock combines manufacturer-issued serials, one-time activation secrets, seller invoice matching,
+                    and explainable AI fraud scoring to help detect counterfeit risks and protect digital ownership.
+                </p>
+                <form action="{{ url_for('public.serial_lookup') }}" method="GET" class="card-al p-3 mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-8">
+                            <input type="text" name="serial" class="form-control form-control-lg"
+                                   placeholder="Enter Product Serial (e.g., ATL-DEMO-1001)" required>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-search me-1"></i> Public Lookup
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-teal px-4">Sign In to Activate Product</a>
+                    <a href="{{ url_for('public.how_it_works') }}" class="btn btn-outline-secondary px-4">Explore Workflow</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card-al p-4">
+                    <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-bar-chart-line me-2"></i>Live Platform Metrics <span class="badge bg-light text-muted border ms-1">Demo DB</span></h5>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <div class="text-muted small">Registered Products</div>
+                                <div class="fs-3 fw-bold">{{ stats.total_products }}</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <div class="text-muted small">Verifications</div>
+                                <div class="fs-3 fw-bold text-primary">{{ stats.total_verifications }}</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <div class="text-muted small">Manufacturers / Sellers</div>
+                                <div class="fs-3 fw-bold text-teal">{{ stats.manufacturers }} / {{ stats.sellers }}</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <div class="text-muted small">High-Risk Alerts</div>
+                                <div class="fs-3 fw-bold text-danger">{{ stats.high_risk_alerts }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="small text-muted mt-3 mb-0">
+                        <i class="bi bi-info-circle me-1"></i> Prototype disclaimer: Records shown are simulated fictional demo data.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Multi-Layer Authentication Architecture</h2>
+            <p class="text-muted">Why serial numbers alone fail, and how AuthentiLock adds layered defense.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card-al p-4 h-100">
+                    <i class="bi bi-upc-scan text-primary fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold">1. One-Time Secret</h5>
+                    <p class="text-muted small mb-0">High-entropy activation secret stored only as a cryptographic hash and consumed atomically on first activation.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-al p-4 h-100">
+                    <i class="bi bi-robot text-teal fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold">2. Explainable AI Risk</h5>
+                    <p class="text-muted small mb-0">Rule-based + synthetic ML risk scoring (0&ndash;100) flags duplicate attempts, stolen units, and seller anomalies.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-al p-4 h-100">
+                    <i class="bi bi-file-earmark-check text-success fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold">3. Digital Passport</h5>
+                    <p class="text-muted small mb-0">Full lifecycle timeline, warranty status, PDF authenticity certificates, and OCR invoice comparison.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-al p-4 h-100">
+                    <i class="bi bi-arrow-left-right text-warning fs-2 mb-3 d-block"></i>
+                    <h5 class="fw-bold">4. Secure Transfer</h5>
+                    <p class="text-muted small mb-0">Two-party confirmed second-hand ownership transfer with automatic certificate superseding and dispute workflow.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Products &amp; One-Time Secrets{% endblock %}
+{% block sidebar_links %}{% include "manufacturer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Product Registration &amp; Secret Generation</h2>
+
+{% if generated_secrets %}
+<div class="alert alert-warning border-warning shadow-sm mb-4">
+    <h5 class="fw-bold"><i class="bi bi-key-fill me-2"></i>One-Time Packaging Secrets (Displayed Once Only!)</h5>
+    <p class="small mb-2">Copy these secrets for simulated packaging now. Only cryptographic hashes are stored in the database.</p>
+    <div class="table-responsive bg-white rounded p-2">
+        <table class="table table-sm mb-0">
+            <thead><tr><th>Serial Number</th><th>One-Time Activation Secret</th><th>QR Code</th></tr></thead>
+            <tbody>
+                {% for item in generated_secrets %}
+                <tr>
+                    <td><code>{{ item.product.serial_number }}</code></td>
+                    <td><code class="text-danger fw-bold fs-6">{{ item.one_time_secret }}</code></td>
+                    <td><a href="{{ url_for('manufacturer.download_qr', product_id=item.product.id) }}" target="_blank" class="btn btn-outline-primary btn-sm">View QR</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card-al p-4 mb-4">
+            <h5 class="fw-bold mb-3">Register Single Product</h5>
+            <form method="POST" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="mode" value="single">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Batch</label>
+                    <select name="batch_id" class="form-select" required>
+                        {% for b in batches %}<option value="{{ b.id }}">{{ b.batch_code }} ({{ b.product_model.model_code }})</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Serial Number (Leave blank to auto-generate)</label>
+                    <input type="text" name="serial_number" class="form-control" placeholder="ATL-CUSTOM-001">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Generate Serial, Secret &amp; QR</button>
+            </form>
+        </div>
+
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Bulk Register (1&ndash;50)</h5>
+            <form method="POST" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="mode" value="bulk">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Batch</label>
+                    <select name="batch_id" class="form-select" required>
+                        {% for b in batches %}<option value="{{ b.id }}">{{ b.batch_code }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Prefix</label>
+                        <input type="text" name="prefix" class="form-control" value="ATL">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Count</label>
+                        <input type="number" name="count" class="form-control" value="5" min="1" max="50" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-teal w-100">Generate Bulk Batch</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Registered Products ({{ products|length }})</h5>
+            {% if products %}
+                <div class="table-responsive">
+                    <table class="table table-al table-sm align-middle">
+                        <thead><tr><th>Serial</th><th>Model</th><th>Batch</th><th>Status</th><th>Seller</th><th>QR</th></tr></thead>
+                        <tbody>
+                            {% for p in products %}
+                            <tr>
+                                <td><code>{{ p.serial_number }}</code></td>
+                                <td>{{ p.product_model.model_name }}</td>
+                                <td>{{ p.batch.batch_code }}</td>
+                                <td><span class="badge bg-primary">{{ p.status }}</span></td>
+                                <td>{{ p.current_seller.business_name if p.current_seller else '-' }}</td>
+                                <td><a href="{{ url_for('manufacturer.download_qr', product_id=p.id) }}" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="bi bi-qr-code"></i></a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted small mb-0">No products registered yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

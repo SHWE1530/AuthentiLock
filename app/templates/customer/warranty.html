@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Warranties{% endblock %}
+{% block sidebar_links %}{% include "customer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Product Warranties</h2>
+<div class="card-al p-4">
+    {% if warranties %}
+        <div class="table-responsive">
+            <table class="table table-al table-sm align-middle">
+                <thead><tr><th>Serial</th><th>Model</th><th>Start</th><th>Expiry</th><th>Duration</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for w in warranties %}
+                    <tr>
+                        <td><code>{{ w.product.serial_number }}</code></td>
+                        <td>{{ w.product.product_model.model_name }}</td>
+                        <td>{{ w.start_date }}</td>
+                        <td>{{ w.end_date }}</td>
+                        <td>{{ w.duration_months }} months</td>
+                        <td><span class="badge bg-{{ 'success' if w.is_currently_valid else 'secondary' }}">{{ 'Active' if w.is_currently_valid else 'Expired' }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted small mb-0">No active warranties found.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{
+  "model_type": "LogisticRegression (synthetic)",
+  "dataset": "synthetic_600_samples",
+  "random_seed": 42,
+  "train_size": 480,
+  "test_size": 120,
+  "accuracy": 0.9583,
+  "precision": 0.9762,
+  "recall": 0.9111,
+  "f1_score": 0.9425,
+  "disclaimer": "Metrics evaluated on synthetic prototype data only; not real-world fraud accuracy."
+}

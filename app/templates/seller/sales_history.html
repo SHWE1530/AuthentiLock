@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sales History{% endblock %}
+{% block sidebar_links %}{% include "seller/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Sales History &amp; Invoices</h2>
+<div class="card-al p-4">
+    {% if sales %}
+        <div class="table-responsive">
+            <table class="table table-al table-sm align-middle">
+                <thead><tr><th>Invoice #</th><th>Serial</th><th>Customer</th><th>Date</th><th>Amount</th><th>PDF</th></tr></thead>
+                <tbody>
+                    {% for s in sales %}
+                    <tr>
+                        <td><code>{{ s.invoice_number }}</code></td>
+                        <td><code>{{ s.product.serial_number }}</code></td>
+                        <td>{{ s.customer_name_recorded }}</td>
+                        <td>{{ s.sale_date }}</td>
+                        <td>{{ s.currency }} {{ '%.2f'|format(s.amount) }}</td>
+                        <td><a href="{{ url_for('seller.download_invoice', sale_id=s.id) }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted small mb-0">No sales recorded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+<a class="nav-link {{ 'active' if request.endpoint == 'investigator.dashboard' }}" href="{{ url_for('investigator.dashboard') }}"><i class="bi bi-speedometer2"></i>Overview</a>
+<a class="nav-link {{ 'active' if request.endpoint in ['investigator.cases', 'investigator.case_detail'] }}" href="{{ url_for('investigator.cases') }}"><i class="bi bi-briefcase"></i>Assigned Cases</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'investigator.alerts' }}" href="{{ url_for('investigator.alerts') }}"><i class="bi bi-shield-exclamation"></i>Fraud &amp; Reports</a>
+<a class="nav-link {{ 'active' if request.endpoint == 'investigator.recovery_queue' }}" href="{{ url_for('investigator.recovery_queue') }}"><i class="bi bi-key"></i>Recovery Queue</a>

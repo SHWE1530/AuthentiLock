@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Manufacturer Dashboard{% endblock %}
+{% block sidebar_links %}{% include "manufacturer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Manufacturer Dashboard</h2>
+        <p class="text-muted small mb-0">{{ mfg.company_name if mfg else 'Manufacturer Workspace' }}</p>
+    </div>
+    <a href="{{ url_for('manufacturer.products') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Register Products</a>
+</div>
+<div class="row g-3">
+    <div class="col-md-3"><div class="card-al stat-card p-3"><div class="small text-muted">Registered Models</div><div class="fs-3 fw-bold">{{ stats.registered_models }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card teal p-3"><div class="small text-muted">Total Products</div><div class="fs-3 fw-bold">{{ stats.total_products }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card success p-3"><div class="small text-muted">Activated Products</div><div class="fs-3 fw-bold">{{ stats.activated_products }}</div></div></div>
+    <div class="col-md-3"><div class="card-al stat-card danger p-3"><div class="small text-muted">Suspicious Alerts</div><div class="fs-3 fw-bold">{{ stats.suspicious_alerts }}</div></div></div>
+</div>
+{% endblock %}

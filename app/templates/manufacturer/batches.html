@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Manufacturing Batches{% endblock %}
+{% block sidebar_links %}{% include "manufacturer/_sidebar.html" %}{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Manufacturing Batches</h2>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Create Batch</h5>
+            <form method="POST" data-loading="true">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Product Model</label>
+                    <select name="product_model_id" class="form-select" required>
+                        {% for m in models %}<option value="{{ m.id }}">{{ m.model_name }} ({{ m.model_code }})</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Batch Code</label>
+                    <input type="text" name="batch_code" class="form-control" placeholder="BATCH-2026-01" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Manufactured Date</label>
+                    <input type="date" name="manufactured_date" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Plant Location</label>
+                    <input type="text" name="plant_location" class="form-control" placeholder="Bengaluru Plant A">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Planned Quantity</label>
+                    <input type="number" name="quantity_planned" class="form-control" value="25" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Create Batch</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card-al p-4">
+            <h5 class="fw-bold mb-3">Batch Registry</h5>
+            {% if batches %}
+                <div class="table-responsive">
+                    <table class="table table-al table-sm align-middle">
+                        <thead><tr><th>Batch Code</th><th>Model</th><th>Mfg Date</th><th>Plant</th><th>Units</th></tr></thead>
+                        <tbody>
+                            {% for b in batches %}
+                            <tr>
+                                <td><code>{{ b.batch_code }}</code></td>
+                                <td>{{ b.product_model.model_name }}</td>
+                                <td>{{ b.manufactured_date }}</td>
+                                <td>{{ b.plant_location or '-' }}</td>
+                                <td>{{ b.products|length }} / {{ b.quantity_planned }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted small mb-0">No batches created yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
