@@ -3,25 +3,144 @@
 {% block title %}Verify &amp; Protect High-Value Products{% endblock %}
 
 {% block extra_css %}
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
-.lp{--g:#0F3B2E;--y:#F4C945;--p:#EEF5F0;font-family:Archivo,sans-serif;background:var(--p);color:var(--g)}
-.lp h1,.lp h2,.lp h3{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:750;letter-spacing:-.02em}
-.lp-hero{background:var(--g);color:#fff;padding:4.5rem 0 5rem}
-.lp-hero h1{font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1.02;max-width:15ch}
-.lp-hero p{color:#BFD8CC;max-width:60ch}
-.lp-tag{display:flex;flex-wrap:wrap;gap:.75rem;background:var(--y);padding:1.25rem 1.25rem 1.25rem 2.5rem;margin:2rem 0 1.25rem;max-width:760px;position:relative;border-radius:4px 14px 14px 4px}
-.lp-tag::before{content:"";position:absolute;left:.85rem;top:50%;translate:0 -50%;width:13px;height:13px;border-radius:50%;background:var(--g)}
-.lp-tag input{flex:1 1 240px;min-width:0;border:2px solid var(--g);border-radius:4px;padding:.8rem 1rem;font-size:1.1rem}
-.lp-tag button{background:var(--g);color:#fff;border:0;border-radius:4px;padding:.8rem 1.5rem;font-weight:700}
-.lp-hero a{color:#fff;margin-right:1.5rem;font-weight:600}
-.lp-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--g);margin:0;padding:1.5rem 0}
-.lp-stats div{padding:0 1rem;border-left:1px solid #9CBBAC}
-.lp-stats dt{font-weight:500;font-size:.9rem}
-.lp-stats dd{margin:0;font-size:2.4rem;font-weight:800;font-stretch:75%}
-.lp-row{display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem;padding:1.5rem 0;border-top:1px solid #9CBBAC}
-.lp-row h3{font-size:1.35rem;margin:0}.lp-row p{margin:0;max-width:60ch}
-@media(max-width:700px){.lp-stats{grid-template-columns:1fr 1fr;row-gap:1rem}.lp-row{grid-template-columns:1fr;gap:.4rem}}
+/* ---------- Theme ---------- */
+.lp {
+  --blue: #1F3FD1;
+  --navy: #0C1650;
+  --orange: #FF8A3D;
+  --bg: #FFFFFF;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+}
+.lp h1, .lp h2, .lp h3 {
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+/* ---------- Hero ---------- */
+.lp-hero {
+  background: var(--blue);
+  color: #fff;
+  padding: 5rem 0;
+}
+.lp-hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: .98;
+  max-width: 13ch;
+}
+.lp-hero p {
+  max-width: 56ch;
+  font-size: 1.15rem;
+}
+.lp-hero a {
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+  margin-right: 1.5rem;
+}
+
+/* ---------- Lookup form ---------- */
+.lp-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  max-width: 720px;
+  margin: 2rem 0 1.5rem;
+  padding: .6rem;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 8px 8px 0 var(--navy);
+}
+.lp-tag input {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: .8rem 1.25rem;
+  font: inherit;
+}
+.lp-tag button {
+  background: var(--orange);
+  color: var(--navy);
+  border: 0;
+  border-radius: 999px;
+  padding: .8rem 1.75rem;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lp :is(a, input, button):focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Stats ---------- */
+.lp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+  margin: 2rem 0 0;
+}
+.lp-stats div {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+.lp-stats div:last-child {
+  background: var(--orange);
+  color: var(--navy);
+}
+.lp-stats dt {
+  font-weight: 500;
+  font-size: .95rem;
+}
+.lp-stats dd {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 800;
+}
+
+/* ---------- Four checks ---------- */
+.lp h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+.lp-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 3px solid var(--navy);
+}
+.lp-row h3 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: var(--blue);
+}
+.lp-row p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  .lp-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lp-row {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+  .lp-tag {
+    border-radius: 20px;
+  }
+  .lp-tag button {
+    flex: 1;
+  }
+}
 </style>
 {% endblock %}
 
