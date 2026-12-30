@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  test:
-    name: Run Automated Tests (pytest)
+  ci-cd:
+    name: Test, Build & Publish Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -47,15 +47,6 @@ jobs:
           SECRET_KEY: ci-pytest-only-secret-key
         run: |
           python -m pytest -v
-
-  docker:
-    name: Build & Publish Docker Image
-    needs: test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
 
       - name: Compute short commit SHA tag
         id: vars
