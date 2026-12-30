@@ -17,3 +17,5 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+build-error.txt
+docs/demo_secret_local.txt
