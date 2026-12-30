@@ -1,9 +1,9 @@
 :root {
-    --al-primary: #1D4ED8;      /* Royal Blue */
-    --al-primary-dark: #1E40AF;
-    --al-primary-soft: #EFF6FF;
-    --al-secondary: #0D9488;    /* Teal */
-    --al-secondary-soft: #F0FDFA;
+    --al-primary: #1E2A5A;      /* Navy */
+    --al-primary-dark: #141D42;
+    --al-primary-soft: #EEF0F8;
+    --al-secondary: #059669;    /* Emerald */
+    --al-secondary-soft: #ECFDF5;
     --al-bg: #F8FAFC;           /* Very light grey */
     --al-surface: #FFFFFF;      /* Bright white */
     --al-border: #E2E8F0;
@@ -33,7 +33,7 @@ body {
     letter-spacing: -0.02em;
 }
 
-.brand-logo span {
+.brand-logo span span {
     color: var(--al-secondary);
 }
 
@@ -110,8 +110,8 @@ body {
 }
 
 .btn-teal:hover {
-    background-color: #0F766E;
-    border-color: #0F766E;
+    background-color: #047857;
+    border-color: #047857;
     color: #FFFFFF;
 }
 
@@ -154,4 +154,43 @@ body {
     height: 10px;
     border-radius: 50%;
     background-color: var(--al-primary);
+}
+
+/* Bootstrap blue and pink replaced with theme colours */
+:root {
+    --bs-primary: #1E2A5A;
+    --bs-primary-rgb: 30, 42, 90;
+    --bs-primary-bg-subtle: #EEF0F8;
+    --bs-link-color: #1E2A5A;
+    --bs-link-color-rgb: 30, 42, 90;
+    --bs-link-hover-color-rgb: 5, 150, 105;
+    --bs-code-color: #1E2A5A;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--al-primary);
+    --bs-btn-border-color: var(--al-primary);
+    --bs-btn-hover-bg: var(--al-primary);
+    --bs-btn-hover-border-color: var(--al-primary);
+    --bs-btn-active-bg: var(--al-primary-dark);
+    --bs-btn-active-border-color: var(--al-primary-dark);
+}
+
+.btn-primary {
+    --bs-btn-active-bg: var(--al-primary-dark);
+    --bs-btn-active-border-color: var(--al-primary-dark);
+    --bs-btn-disabled-bg: var(--al-primary);
+    --bs-btn-disabled-border-color: var(--al-primary);
+}
+
+.text-teal {
+    color: var(--al-secondary);
+}
+
+/* Landing page search: stop button wrapping and placeholder cut-off */
+.hero-section form .form-control,
+.hero-section form .btn {
+    font-size: 1rem;
+    min-height: 3rem;
+    white-space: nowrap;
 }
