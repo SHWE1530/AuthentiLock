@@ -82,6 +82,22 @@ def create_app(config_name: str = None) -> Flask:
         return render_template("errors/500.html"), 500
 
     with app.app_context():
-        db.create_all()
+        _safe_create_all(app)
 
     return app
+
+
+def _safe_create_all(app: Flask) -> None:
+    """Safely initialize SQLite tables once across concurrent worker processes."""
+    lock_path = os.path.join(app.instance_path, ".db_init.lock")
+    try:
+        import fcntl
+        with open(lock_path, "w") as lock_file:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            try:
+                db.create_all()
+            finally:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+    except ImportError:
+        # Windows fallback (fcntl not available on Windows)
+        db.create_all()
